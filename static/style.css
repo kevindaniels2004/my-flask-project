@@ -1,0 +1,239 @@
+:root {
+    --bg: #071a1f;
+    --panel: rgba(10, 33, 39, 0.82);
+    --panel-strong: rgba(14, 45, 52, 0.95);
+    --line: rgba(116, 227, 198, 0.18);
+    --text: #ecfffb;
+    --muted: #9bd3c7;
+    --accent: #74e3c6;
+    --accent-strong: #14b8a6;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(20, 184, 166, 0.22), transparent 30%),
+        radial-gradient(circle at right, rgba(116, 227, 198, 0.15), transparent 28%),
+        linear-gradient(135deg, #041014 0%, #0a2026 55%, #06171d 100%);
+}
+
+.page {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 40px 0 56px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+.hero-copy,
+.hero-card,
+.panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.hero-copy {
+    padding: 36px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+}
+
+h1,
+h2 {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    line-height: 1.05;
+    margin-bottom: 16px;
+}
+
+.lead {
+    margin: 0;
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.hero-card {
+    padding: 28px 28px 28px 34px;
+    background: var(--panel-strong);
+}
+
+.hero-card ol {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.panel {
+    padding: 28px;
+}
+
+.prediction-form {
+    display: grid;
+    gap: 12px;
+}
+
+label,
+span,
+th {
+    color: var(--muted);
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(116, 227, 198, 0.25);
+    background: rgba(6, 25, 30, 0.8);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+    color: #052126;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.result-box {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(116, 227, 198, 0.08));
+    border: 1px solid rgba(116, 227, 198, 0.2);
+}
+
+.result-label {
+    margin: 0 0 8px;
+    color: var(--muted);
+}
+
+.result-value {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    font-weight: 700;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.metrics div {
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(7, 26, 31, 0.9);
+    border: 1px solid rgba(116, 227, 198, 0.12);
+}
+
+.metrics strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 1.35rem;
+}
+
+.chart-panel svg {
+    width: 100%;
+    height: 340px;
+    display: block;
+    border-radius: 18px;
+    background: rgba(7, 26, 31, 0.92);
+}
+
+.axis {
+    stroke: rgba(155, 211, 199, 0.45);
+    stroke-width: 1.4;
+}
+
+.area {
+    fill: rgba(20, 184, 166, 0.14);
+}
+
+.line {
+    fill: none;
+    stroke: #74e3c6;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.chart-label {
+    fill: #9bd3c7;
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid rgba(116, 227, 198, 0.12);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@media (max-width: 900px) {
+    .hero,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        width: min(100% - 20px, 1180px);
+        padding-top: 20px;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .panel {
+        border-radius: 20px;
+    }
+}

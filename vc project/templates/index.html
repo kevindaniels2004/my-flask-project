@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Descent Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Machine Learning Mini Project</p>
+                <h1>Gradient Descent for Finding Minimum Error in AI Models</h1>
+                <p class="lead">
+                    This website demonstrates how gradient descent updates model parameters
+                    to reduce prediction error for a simple house-price prediction problem.
+                </p>
+            </div>
+            <div class="hero-card">
+                <h2>Algorithm Flow</h2>
+                <ol>
+                    <li>Initialize weight and bias</li>
+                    <li>Predict output values</li>
+                    <li>Compute mean squared error</li>
+                    <li>Update parameters using gradient descent</li>
+                    <li>Repeat until the error becomes very small</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="panel form-panel">
+                <h2>Try a Prediction</h2>
+                <form method="post" class="prediction-form">
+                    <label for="sample_size">House Size (sq ft)</label>
+                    <input
+                        id="sample_size"
+                        name="sample_size"
+                        type="number"
+                        min="300"
+                        step="50"
+                        value="{{ results.sample_size }}"
+                        required
+                    >
+                    <button type="submit">Predict Price</button>
+                </form>
+
+                <div class="result-box">
+                    <p class="result-label">Predicted Price</p>
+                    <p class="result-value">{{ "%.2f"|format(results.predicted_price) }}</p>
+                </div>
+            </article>
+
+            <article class="panel metrics-panel">
+                <h2>Training Metrics</h2>
+                <div class="metrics">
+                    <div>
+                        <span>Weight</span>
+                        <strong>{{ "%.4f"|format(results.weight) }}</strong>
+                    </div>
+                    <div>
+                        <span>Bias</span>
+                        <strong>{{ "%.4f"|format(results.bias) }}</strong>
+                    </div>
+                    <div>
+                        <span>Initial Loss</span>
+                        <strong>{{ "%.4f"|format(results.initial_loss) }}</strong>
+                    </div>
+                    <div>
+                        <span>Final Loss</span>
+                        <strong>{{ "%.4f"|format(results.final_loss) }}</strong>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="grid">
+            <article class="panel chart-panel">
+                <h2>Error vs Iterations</h2>
+                <svg id="lossChart" viewBox="0 0 800 340" preserveAspectRatio="none"></svg>
+            </article>
+
+            <article class="panel dataset-panel">
+                <h2>Training Dataset</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>House Size</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in results.dataset %}
+                        <tr>
+                            <td>{{ item.size }}</td>
+                            <td>{{ item.price }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const losses = {{ results.losses | tojson }};
+        const chart = document.getElementById("lossChart");
+        const width = 800;
+        const height = 340;
+        const padding = 32;
+        const maxLoss = Math.max(...losses);
+        const minLoss = Math.min(...losses);
+        const range = maxLoss - minLoss || 1;
+
+        const points = losses.map((loss, index) => {
+            const x = padding + (index / (losses.length - 1)) * (width - padding * 2);
+            const y = height - padding - ((loss - minLoss) / range) * (height - padding * 2);
+            return `${x},${y}`;
+        }).join(" ");
+
+        const areaPoints = `32,308 ${points} 768,308`;
+
+        chart.innerHTML = `
+            <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" class="axis" />
+            <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" class="axis" />
+            <polyline points="${areaPoints}" class="area" />
+            <polyline points="${points}" class="line" />
+            <text x="${padding}" y="22" class="chart-label">Loss</text>
+            <text x="${width - 110}" y="${height - 12}" class="chart-label">Iterations</text>
+        `;
+    </script>
+</body>
+</html>
